@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f1e8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="테리 통역기">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <title>테리 통역기</title>
+</head>
+<body>
+  <header class="top">
+    <h1>테리 통역기</h1>
+    <p class="sub">말티푸 테리의 소리를 사람 말로</p>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="translate">통역</button>
+    <button role="tab" aria-selected="false" data-tab="records">기록 <span id="recordCount" class="count"></span></button>
+    <button role="tab" aria-selected="false" data-tab="knowledge">근거</button>
+  </nav>
+
+  <main>
+    <section id="tab-translate" class="panel">
+      <div class="block">
+        <h2 class="label">지금 상황은?</h2>
+        <div class="chips" id="contextChips"></div>
+      </div>
+
+      <div class="recorder">
+        <button id="recBtn" class="rec-btn" aria-label="녹음 시작"><span class="dot"></span></button>
+        <p id="recStatus" class="rec-status">눌러서 테리 소리 녹음</p>
+        <label class="file-link">갤러리 영상·소리 파일로 하기
+          <input id="fileInput" type="file" accept="audio/*,video/*" hidden>
+        </label>
+      </div>
+
+      <p id="message" class="message" hidden></p>
+
+      <article id="result" class="result" hidden>
+        <p class="speaker">테리</p>
+        <p class="quote" id="quote"></p>
+        <div class="verdict">
+          <span id="catName" class="cat"></span>
+          <span id="confText" class="conf"></span>
+        </div>
+        <div class="bars" id="bars"></div>
+        <p class="soundline" id="soundLine"></p>
+        <p class="model-note" id="modelNote" hidden></p>
+        <details class="why">
+          <summary>왜 이렇게 봤나</summary>
+          <ul id="reasons"></ul>
+        </details>
+        <audio id="player" controls preload="metadata"></audio>
+        <p id="careNote" class="care" hidden>같은 소리가 자주 반복되거나 절뚝임, 식욕 저하가 같이 보이면 몸 상태를 살펴봐 주세요. 이 앱은 건강을 판단하지 못해요.</p>
+
+        <div class="feedback">
+          <p class="label">테리 마음, 맞혔어?</p>
+          <div class="fb-row">
+            <button id="yesBtn" class="btn primary">맞아</button>
+            <button id="noBtn" class="btn">아니야</button>
+            <button id="discardBtn" class="btn ghost">버리기</button>
+          </div>
+          <div id="fixBox" hidden>
+            <p class="label small">진짜 마음은?</p>
+            <div id="fixChips" class="chips"></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="tab-records" class="panel" hidden>
+      <div class="stats" id="stats"></div>
+      <div class="block">
+        <h2 class="label">테리 전용 AI 학습까지</h2>
+        <p class="hint">마음마다 30개쯤 모이면 테리 목소리로 직접 배우는 모델을 만들 수 있어요.</p>
+        <div id="progress" class="progress"></div>
+      </div>
+      <button id="exportBtn" class="btn primary wide">데이터 내보내기 (ZIP)</button>
+      <p class="hint">기록은 이 폰 브라우저에만 저장돼요. 일주일에 한 번쯤 내보내서 보관하거나 보내 주세요.</p>
+      <ul id="recordList" class="record-list"></ul>
+    </section>
+
+    <section id="tab-knowledge" class="panel" hidden>
+      <p class="hint" id="kbAbout"></p>
+      <h2 class="label">통역에 쓰는 지식</h2>
+      <div id="kbCues" class="kcards"></div>
+      <h2 class="label section">참고 사실</h2>
+      <div id="kbRefs" class="kcards"></div>
+    </section>
+  </main>
+
+  <p id="toast" class="toast" role="status" hidden></p>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

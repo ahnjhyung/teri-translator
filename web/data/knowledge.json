@@ -1,0 +1,192 @@
+{
+  "meta": {
+    "version": 1,
+    "updated": "2026-12-04",
+    "about": "테리 통역기가 판단에 쓰는 지식 DB. 논문 결론(방향)은 출처를 달고, 숫자(확률표·배율·경계값)는 앱이 정한 출발점 추정치다. 테리 기록이 쌓이면 테리 전용 모델로 대체한다.",
+    "evidenceLevels": {
+      "strong": "강함: 여러 연구·여러 동물에서 반복 확인된 방향",
+      "moderate": "보통: 강아지 대상 동료심사 연구에서 확인, 표본·품종 제한",
+      "limited": "제한적: 사람의 지각 실험이나 간접 근거, 앱 추정이 섞임"
+    }
+  },
+  "categories": [
+    { "id": "greet", "name": "반가워·신나", "desc": "반가움, 기대, 들뜬 흥분" },
+    { "id": "demand", "name": "해줘", "desc": "밥·간식·산책·관심 등 원하는 것을 요구" },
+    { "id": "play", "name": "놀자", "desc": "놀이 신호, 놀이 중 흥분" },
+    { "id": "alert", "name": "경계", "desc": "낯선 사람·소리에 대한 경계나 위협" },
+    { "id": "anxious", "name": "불안·외로움", "desc": "혼자 남음, 두려움, 불안" },
+    { "id": "discomfort", "name": "싫어·불편", "desc": "불쾌, 거부, 자원 지키기, 통증 가능성" }
+  ],
+  "contexts": [
+    { "id": "arrive", "label": "누가 왔어", "prior": { "greet": 0.6, "demand": 0.08, "play": 0.1, "alert": 0.17, "anxious": 0.03, "discomfort": 0.02 }, "basis": "보호자 귀가 때 짖음은 별도 상황으로 분류될 만큼 흔하다", "sources": ["abzaliev2024"] },
+    { "id": "outside", "label": "초인종·바깥 소리", "prior": { "greet": 0.12, "demand": 0.03, "play": 0.03, "alert": 0.7, "anxious": 0.1, "discomfort": 0.02 }, "basis": "낯선 자극(방해) 상황의 짖음은 낮고 거칠어 경계 신호로 분류된다", "sources": ["yin2004", "molnar2008"] },
+    { "id": "food", "label": "밥·간식 앞", "prior": { "greet": 0.08, "demand": 0.72, "play": 0.1, "alert": 0.03, "anxious": 0.04, "discomfort": 0.03 }, "basis": "먹이 앞 발성은 요구가 많지만, 으르렁이면 먹이 지키기다", "sources": ["farago2010"] },
+    { "id": "walk", "label": "산책 갈 때", "prior": { "greet": 0.4, "demand": 0.4, "play": 0.12, "alert": 0.03, "anxious": 0.03, "discomfort": 0.02 }, "basis": "산책 준비 상황은 짖음 연구의 표준 상황 중 하나다", "sources": ["molnar2008"] },
+    { "id": "play", "label": "노는 중", "prior": { "greet": 0.12, "demand": 0.13, "play": 0.65, "alert": 0.03, "anxious": 0.02, "discomfort": 0.05 }, "basis": "놀이 짖음·놀이 으르렁은 다른 상황과 음향이 구별된다", "sources": ["yin2004", "farago2010"] },
+    { "id": "alone", "label": "혼자 남겨질 때", "prior": { "greet": 0.02, "demand": 0.15, "play": 0.02, "alert": 0.13, "anxious": 0.65, "discomfort": 0.03 }, "basis": "혼자 남았을 때의 짖음·낑낑·하울링은 분리 관련 불안의 대표 신호다", "sources": ["yin2004", "sherman2008"] },
+    { "id": "touch", "label": "만지거나 안을 때", "prior": { "greet": 0.15, "demand": 0.05, "play": 0.2, "alert": 0.05, "anxious": 0.1, "discomfort": 0.45 }, "basis": "만질 때 내는 낑낑·끙끙·비명은 통증 평가 항목이기도 하다", "sources": ["reid2007"] },
+    { "id": "unknown", "label": "잘 모르겠음", "prior": { "greet": 1, "demand": 1, "play": 1, "alert": 1, "anxious": 1, "discomfort": 1 }, "basis": "상황 정보가 없으면 소리만으로 판단한다", "sources": [] }
+  ],
+  "soundTypes": {
+    "bark": {
+      "name": "짖음",
+      "likelihood": { "greet": 0.25, "demand": 0.2, "play": 0.15, "alert": 0.3, "anxious": 0.06, "discomfort": 0.04 },
+      "finding": "가장 흔한 소리. 상황(낯선 사람, 혼자, 놀이 등)마다 음향은 다르지만 소리만으로 상황을 맞히긴 어렵다. 기계 분류 정확도 43%(6개 상황, 우연 17%).",
+      "evidence": "strong",
+      "sources": ["yin2004", "molnar2008", "pongracz2005"]
+    },
+    "growl": {
+      "name": "으르렁",
+      "likelihood": { "greet": 0.02, "demand": 0.03, "play": 0.35, "alert": 0.3, "anxious": 0.05, "discomfort": 0.25 },
+      "finding": "놀이, 먹이 지키기, 낯선 이 위협 때 내며 상황마다 음향이 다르다. 다른 개와 사람 모두 그 차이를 알아듣는다.",
+      "evidence": "moderate",
+      "sources": ["farago2010", "farago2017"]
+    },
+    "whine": {
+      "name": "낑낑",
+      "likelihood": { "greet": 0.12, "demand": 0.3, "play": 0.03, "alert": 0.03, "anxious": 0.37, "discomfort": 0.15 },
+      "finding": "분리 관련 불안의 대표 신호 중 하나이며, 통증 평가 척도에서도 낑낑·끙끙거림을 지표로 쓴다. 요구 쪽 가중은 앱 추정이다.",
+      "evidence": "moderate",
+      "sources": ["sherman2008", "reid2007", "yeon2007"]
+    },
+    "howl": {
+      "name": "하울링",
+      "likelihood": { "greet": 0.08, "demand": 0.05, "play": 0.02, "alert": 0.25, "anxious": 0.55, "discomfort": 0.05 },
+      "finding": "늑대에서는 멀리 있는 무리와의 연락·영역 신호다. 집개에서는 혼자 남았을 때의 분리 관련 신호로 보고된다.",
+      "evidence": "moderate",
+      "sources": ["harrington1979", "sherman2008"]
+    }
+  },
+  "cues": [
+    {
+      "id": "low_harsh",
+      "title": "낮고 거친 소리 = 경계·위협 쪽",
+      "when": { "f0Below": 400, "harmonicityBelow": 0.6 },
+      "effects": { "alert": 1.5, "discomfort": 1.3, "greet": 0.8, "anxious": 0.8 },
+      "reason": "낮고 거친 소리 ({f0}Hz) → 경계·위협 쪽",
+      "finding": "적대적 상황의 소리는 낮고 거칠다(동기-구조 규칙). 강아지의 낯선 자극 짖음도 낮고 거칠며 변화가 적다.",
+      "evidence": "strong",
+      "sources": ["morton1977", "yin2002", "yin2004", "pongracz2006"],
+      "appNote": "400Hz·맑음 0.6 경계값은 말티푸용 추정치"
+    },
+    {
+      "id": "high_tonal",
+      "title": "높고 맑은 소리 = 불안·부탁 쪽",
+      "when": { "f0Above": 900, "harmonicityAbove": 0.6 },
+      "effects": { "anxious": 1.3, "demand": 1.2, "alert": 0.75 },
+      "reason": "높고 맑은 소리 ({f0}Hz) → 불안·부탁 쪽",
+      "finding": "두려움·달램 상황의 소리는 높고 맑다(동기-구조 규칙). 강아지의 혼자 남음·놀이 짖음은 낯선 자극 짖음보다 높고 맑으며 음높이 변화가 크다.",
+      "evidence": "strong",
+      "sources": ["morton1977", "yin2004", "pongracz2006"],
+      "appNote": "900Hz 경계값은 말티푸용 추정치"
+    },
+    {
+      "id": "fast_pulse",
+      "title": "촘촘한 반복 = 흥분도 높음",
+      "when": { "ioiBelow": 0.35, "soundShareAbove": { "bark": 0.5 } },
+      "effects": { "alert": 1.3, "play": 1.2, "greet": 1.15, "anxious": 0.8, "demand": 0.9 },
+      "reason": "촘촘하게 반복 (초당 {rate}번) → 흥분도 높음",
+      "finding": "사람은 빠르게 반복되는 짖음을 더 공격적·흥분된 상태로 듣는다. 놀이 짖음은 몰아서 나오는 경우가 많다.",
+      "evidence": "moderate",
+      "sources": ["pongracz2006", "yin2004"],
+      "appNote": "짖음 연구 결과라 짖음 위주일 때만 적용. 반가움 가중은 '들뜬 흥분'이라는 앱 추정"
+    },
+    {
+      "id": "slow_pulse",
+      "title": "띄엄띄엄 반복 = 두려움·기다림 쪽",
+      "when": { "ioiAbove": 0.9, "soundShareAbove": { "bark": 0.5 } },
+      "effects": { "anxious": 1.3, "demand": 1.3, "greet": 0.8, "alert": 0.85 },
+      "reason": "띄엄띄엄 반복 ({ioi}초 간격) → 두려움·기다림 쪽",
+      "finding": "사람은 느리게 반복되는 높고 맑은 짖음을 두려움·절박함으로 듣는다.",
+      "evidence": "limited",
+      "sources": ["pongracz2006"],
+      "appNote": "사람의 지각 실험 결과이며 짖음 위주일 때만 적용. 요구 가중은 '부르며 기다림'이라는 앱 추정"
+    },
+    {
+      "id": "food_growl",
+      "title": "밥 앞 으르렁 = 먹이 지키기",
+      "when": { "context": "food", "soundShareAbove": { "growl": 0.5 } },
+      "effects": { "discomfort": 4, "alert": 2, "demand": 0.3, "play": 0.5 },
+      "reason": "밥·간식 앞 으르렁 → 내 거야, 가까이 오지 마",
+      "finding": "먹이를 지킬 때의 으르렁은 놀이·위협 으르렁과 다르며, 다른 개는 그 소리를 듣고 먹이에 덜 다가간다.",
+      "evidence": "moderate",
+      "sources": ["farago2010"]
+    }
+  ],
+  "references": [
+    {
+      "id": "context_limit",
+      "title": "소리만으로는 한계, 상황 정보가 필요",
+      "finding": "기계 학습으로 짖음의 상황을 맞힌 비율은 43%(6개 상황, 우연 17%)였다. 사람 음성으로 사전학습한 모델도 4개 상황에서 62%(다수결 기준 56%)에 그쳤다.",
+      "evidence": "strong",
+      "sources": ["molnar2008", "abzaliev2024"],
+      "usedFor": "상황 고르기를 받는 이유"
+    },
+    {
+      "id": "humans_classify",
+      "title": "사람도 짖음 상황을 어느 정도 알아듣는다",
+      "finding": "녹음된 짖음만 듣고도 사람은 상황을 우연보다 잘 맞히고, 짖음에 담긴 감정을 비슷하게 평가한다.",
+      "evidence": "moderate",
+      "sources": ["pongracz2005", "pongracz2006"],
+      "usedFor": "보호자의 판단을 정답으로 쓰는 이유"
+    },
+    {
+      "id": "body_size",
+      "title": "작은 개는 소리 공명이 높다",
+      "finding": "몸이 작을수록 성도(목~입)가 짧아 소리의 공명 주파수가 높다. 큰 개 기준 음높이 경계값은 말티푸에 그대로 맞지 않는다.",
+      "evidence": "strong",
+      "sources": ["riede1999"],
+      "usedFor": "음높이 경계값을 테리 기록으로 다시 맞춰야 하는 이유"
+    },
+    {
+      "id": "pain_signs",
+      "title": "낑낑·끙끙·비명은 통증 평가 항목",
+      "finding": "수의 통증 척도(CMPS-SF)는 울음·낑낑거림, 끙끙거림, 비명을 통증 평가 항목으로 쓴다. 소리만으로 통증을 진단할 수는 없다.",
+      "evidence": "strong",
+      "sources": ["reid2007"],
+      "usedFor": "'싫어·불편' 결과에 몸 상태 확인 안내를 붙이는 이유"
+    },
+    {
+      "id": "tail_wag",
+      "title": "꼬리 흔드는 방향",
+      "finding": "보호자 앞에선 꼬리가 오른쪽으로 치우쳐 흔들리고, 낯선 우세한 개 앞에선 왼쪽으로 치우친다.",
+      "evidence": "moderate",
+      "sources": ["quaranta2007"],
+      "usedFor": "아직 안 씀. 영상 분석 단계에서 쓸 예정"
+    },
+    {
+      "id": "repertoire",
+      "title": "개의 소리 종류",
+      "finding": "개는 짖음, 으르렁, 낑낑, 하울링, 깨갱 등 여러 소리를 상황에 따라 섞어 쓴다.",
+      "evidence": "moderate",
+      "sources": ["yeon2007"],
+      "usedFor": "소리 종류 분류"
+    },
+    {
+      "id": "sound_model",
+      "title": "공개 모델로 소리 종류 판별",
+      "finding": "구글이 공개한 AudioSet(유튜브 약 200만 클립, 사람이 라벨링)으로 학습한 YAMNet 모델이 짖음(Bark·Yip·Bow-wow)·으르렁(Growling)·낑낑(Whimper)·하울링(Howl)을 구분한다.",
+      "evidence": "strong",
+      "sources": ["gemmeke2017"],
+      "usedFor": "소리 종류 판별 (모델을 못 받으면 앱 자체 규칙으로 대신)"
+    }
+  ],
+  "sources": {
+    "morton1977": { "short": "Morton 1977", "cite": "Morton, E. S. (1977). On the occurrence and significance of motivation-structural rules in some bird and mammal sounds. The American Naturalist, 111, 855–869.", "url": "https://doi.org/10.1086/283219" },
+    "yin2002": { "short": "Yin 2002", "cite": "Yin, S. (2002). A new perspective on barking in dogs (Canis familiaris). Journal of Comparative Psychology, 116, 189–193.", "url": "https://doi.org/10.1037/0735-7036.116.2.189" },
+    "yin2004": { "short": "Yin & McCowan 2004", "cite": "Yin, S., & McCowan, B. (2004). Barking in domestic dogs: context specificity and individual identification. Animal Behaviour, 68, 343–355.", "url": "https://doi.org/10.1016/j.anbehav.2003.07.016" },
+    "pongracz2005": { "short": "Pongrácz 외 2005", "cite": "Pongrácz, P., Molnár, C., Miklósi, Á., & Csányi, V. (2005). Human listeners are able to classify dog (Canis familiaris) barks recorded in different situations. Journal of Comparative Psychology, 119, 136–144.", "url": "https://doi.org/10.1037/0735-7036.119.2.136" },
+    "pongracz2006": { "short": "Pongrácz 외 2006", "cite": "Pongrácz, P., Molnár, C., & Miklósi, Á. (2006). Acoustic parameters of dog barks carry emotional information for humans. Applied Animal Behaviour Science, 100, 228–240.", "url": "https://doi.org/10.1016/j.applanim.2005.12.004" },
+    "molnar2008": { "short": "Molnár 외 2008", "cite": "Molnár, C., Kaplan, F., Roy, P., Pachet, F., Pongrácz, P., Dóka, A., & Miklósi, Á. (2008). Classification of dog barks: a machine learning approach. Animal Cognition, 11, 389–400.", "url": "https://doi.org/10.1007/s10071-007-0129-9" },
+    "farago2010": { "short": "Faragó 외 2010", "cite": "Faragó, T., Pongrácz, P., Range, F., Virányi, Z., & Miklósi, Á. (2010). 'The bone is mine': affective and referential aspects of dog growls. Animal Behaviour, 79, 917–925.", "url": "https://doi.org/10.1016/j.anbehav.2010.01.005" },
+    "farago2017": { "short": "Faragó 외 2017", "cite": "Faragó, T., Takács, N., Miklósi, Á., & Pongrácz, P. (2017). Dog growls express various contextual and affective content for human listeners. Royal Society Open Science, 4, 170134.", "url": "https://doi.org/10.1098/rsos.170134" },
+    "riede1999": { "short": "Riede & Fitch 1999", "cite": "Riede, T., & Fitch, T. (1999). Vocal tract length and acoustics of vocalization in the domestic dog (Canis familiaris). Journal of Experimental Biology, 202, 2859–2867.", "url": "https://doi.org/10.1242/jeb.202.20.2859" },
+    "sherman2008": { "short": "Sherman & Mills 2008", "cite": "Sherman, B. L., & Mills, D. S. (2008). Canine anxieties and phobias: an update on separation anxiety and noise aversions. Veterinary Clinics of North America: Small Animal Practice, 38, 1081–1106.", "url": "https://doi.org/10.1016/j.cvsm.2008.04.012" },
+    "reid2007": { "short": "Reid 외 2007", "cite": "Reid, J., Nolan, A. M., Hughes, J. M. L., Lascelles, D., Pawson, P., & Scott, E. M. (2007). Development of the short-form Glasgow Composite Measure Pain Scale (CMPS-SF) and derivation of an analgesic intervention score. Animal Welfare, 16, 97–104.", "url": "https://doi.org/10.1017/S096272860003178X" },
+    "harrington1979": { "short": "Harrington & Mech 1979", "cite": "Harrington, F. H., & Mech, L. D. (1979). Wolf howling and its role in territory maintenance. Behaviour, 68, 207–249.", "url": "https://doi.org/10.1163/156853979X00322" },
+    "quaranta2007": { "short": "Quaranta 외 2007", "cite": "Quaranta, A., Siniscalchi, M., & Vallortigara, G. (2007). Asymmetric tail-wagging responses by dogs to different emotive stimuli. Current Biology, 17, R199–R201.", "url": "https://doi.org/10.1016/j.cub.2007.02.008" },
+    "yeon2007": { "short": "Yeon 2007", "cite": "Yeon, S. C. (2007). The vocal communication of canines. Journal of Veterinary Behavior, 2, 141–144.", "url": "https://doi.org/10.1016/j.jveb.2007.07.006" },
+    "abzaliev2024": { "short": "Abzaliev 외 2024", "cite": "Abzaliev, A., Pérez-Espinosa, H., & Mihalcea, R. (2024). Towards dog bark decoding: leveraging human speech processing for automated bark classification. LREC-COLING 2024.", "url": "https://arxiv.org/abs/2404.18739" },
+    "gemmeke2017": { "short": "Gemmeke 외 2017 (AudioSet)", "cite": "Gemmeke, J. F., Ellis, D. P. W., Freedman, D., Jansen, A., Lawrence, W., Moore, R. C., Plakal, M., & Ritter, M. (2017). Audio Set: an ontology and human-labeled dataset for audio events. ICASSP 2017, 776–780.", "url": "https://doi.org/10.1109/ICASSP.2017.7952261" }
+  }
+}
