@@ -239,6 +239,7 @@ function renderResult() {
 
   $('careNote').hidden = r.top !== 'discomfort';
   $('fixBox').hidden = true;
+  $('noteInput').value = '';
   $('result').hidden = false;
 }
 
@@ -264,6 +265,7 @@ async function save(label) {
     id: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`,
     createdAt: new Date().toISOString(),
     context: context ?? 'unknown',
+    note: $('noteInput').value.trim(),
     label,
     guess: r.top,
     confidence: r.confidence,
@@ -337,6 +339,7 @@ async function renderRecords() {
       el('p', 'rec-title', categoryName(kb, r.label)),
       el('p', 'rec-meta', `${contextLabel(kb, r.context)} · ${SOUND_TYPES[r.summary.dominant]} · ${fmtDate(r.createdAt)}`),
     );
+    if (r.note) main.append(el('p', 'rec-note', r.note));
     if (r.guess !== r.label) main.append(el('p', 'rec-miss', `통역기는 '${categoryName(kb, r.guess)}'(으)로 봤어요`));
     const play = el('button', 'icon-btn', '▶');
     play.setAttribute('aria-label', '재생');

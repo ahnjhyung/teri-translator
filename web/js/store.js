@@ -33,7 +33,7 @@ export const allRecords = () =>
 const CSV_COLUMNS = [
   'id', 'created_at', 'context', 'label', 'guess', 'confidence', 'dominant_sound',
   'sound_count', 'active_sec', 'mean_ioi_sec', 'f0_hz', 'harmonicity', 'centroid_hz',
-  'model_dog_score', 'model_bark', 'model_whine', 'model_growl', 'model_howl', 'source', 'audio_file',
+  'model_dog_score', 'model_bark', 'model_whine', 'model_growl', 'model_howl', 'source', 'audio_file', 'note',
 ];
 
 function csvCell(v) {
@@ -56,7 +56,7 @@ export async function buildExportZip() {
     rows.push([
       r.id, r.createdAt, r.context, r.label, r.guess, r.confidence, s.dominant,
       s.count, s.activeSec, s.meanIoi, s.f0, s.harmonicity, s.centroid,
-      m?.dogScore, m?.raw.bark, m?.raw.whine, m?.raw.growl, m?.raw.howl, r.source, audioFile,
+      m?.dogScore, m?.raw.bark, m?.raw.whine, m?.raw.growl, m?.raw.howl, r.source, audioFile, r.note,
     ].map(csvCell).join(','));
     const { audio, ...rest } = r;
     meta.push({ ...rest, audioFile });
