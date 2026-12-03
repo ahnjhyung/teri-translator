@@ -28,8 +28,14 @@ body {
 
 button { font: inherit; color: inherit; cursor: pointer; }
 
-.top h1 { margin: 8px 0 0; font-size: 24px; letter-spacing: -0.02em; }
-.top .sub { margin: 2px 0 16px; color: var(--muted); font-size: 14px; }
+.top { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.top h1 { margin: 0; font-size: 24px; letter-spacing: -0.02em; }
+.top .sub { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+.mascot { width: 56px; height: auto; flex: none; transform-origin: 50% 100%; animation: bob 3.2s ease-in-out infinite; }
+body:has(.rec-btn.on) .mascot { animation: wiggle 0.5s ease-in-out infinite; }
+@keyframes bob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-3px) rotate(-3deg); } }
+@keyframes wiggle { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
+@media (prefers-reduced-motion: reduce) { .mascot, body:has(.rec-btn.on) .mascot { animation: none; } }
 
 .tabs {
   display: grid;

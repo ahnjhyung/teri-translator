@@ -25,6 +25,8 @@
     { "id": "play", "label": "노는 중", "prior": { "greet": 0.12, "demand": 0.13, "play": 0.65, "alert": 0.03, "anxious": 0.02, "discomfort": 0.05 }, "basis": "놀이 짖음·놀이 으르렁은 다른 상황과 음향이 구별된다", "sources": ["yin2004", "farago2010"] },
     { "id": "alone", "label": "혼자 남겨질 때", "prior": { "greet": 0.02, "demand": 0.15, "play": 0.02, "alert": 0.13, "anxious": 0.65, "discomfort": 0.03 }, "basis": "혼자 남았을 때의 짖음·낑낑·하울링은 분리 관련 불안의 대표 신호다", "sources": ["yin2004", "sherman2008"] },
     { "id": "touch", "label": "만지거나 안을 때", "prior": { "greet": 0.15, "demand": 0.05, "play": 0.2, "alert": 0.05, "anxious": 0.1, "discomfort": 0.45 }, "basis": "만질 때 내는 낑낑·끙끙·비명은 통증 평가 항목이기도 하다", "sources": ["reid2007"] },
+    { "id": "stranger", "label": "낯선 사람·개 접근", "prior": { "greet": 0.1, "demand": 0.02, "play": 0.14, "alert": 0.34, "anxious": 0.38, "discomfort": 0.02 }, "basis": "논문 근거 없음. 별도 정리한 전문가 추정치(경계 0.34, 공포·방어 0.36 → 불안·두려움으로 합침). 테리 데이터가 쌓이면 교체", "sources": [] },
+    { "id": "together", "label": "같이 가자(데려가려 할 때)", "prior": { "greet": 0.1, "demand": 0.7, "play": 0.1, "alert": 0.03, "anxious": 0.05, "discomfort": 0.02 }, "basis": "논문 근거 없음. 테리 영상 1건(보호자가 따라오지 않아 짖음, 라벨 '이리 와')에서 만든 출발점 추정치. 테리 데이터가 쌓이면 교체", "sources": [] },
     { "id": "unknown", "label": "잘 모르겠음", "prior": { "greet": 1, "demand": 1, "play": 1, "alert": 1, "anxious": 1, "discomfort": 1 }, "basis": "상황 정보가 없으면 소리만으로 판단한다", "sources": [] }
   ],
   "soundTypes": {

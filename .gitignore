@@ -1,3 +1,6 @@
 tests/samples/
 .claude/
 node_modules/
+pickle/
+타다끼.png
+*.mp4
